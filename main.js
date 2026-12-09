@@ -601,7 +601,7 @@ const voice = (() => {
   clip.preload = 'auto';
   clip.volume = 1; // The existing clips are already mastered at 105%.
   clip.defaultPlaybackRate = NARRATION_RATE;
-  const revisions = { s1: '20261208b', s2: '20261208c', s16: 'thank-you' };
+  const revisions = { s1: '20261208b', s2: '20261208c', s4: '20261209-heart', s5: '20261209-heart', s7: '20261209-heart', s10: '20261209-heart', s11: '20261209-heart', s14: '20261209-heart', s15: '20261209-heart', s16: '20261209-heart' };
   const src = S => `assets/voice/${S.el.id}.m4a?v=${revisions[S.el.id] ?? '20261208'}`;
   let on = localStorage.getItem('water-voice') !== 'off', run = 0;
   const render = () => { if (!btn) return; btn.setAttribute('aria-pressed', on); btn.title = on ? 'Narration on during autoplay' : 'Narration off'; btn.setAttribute('aria-label', on ? 'Turn narration off' : 'Turn narration on'); };

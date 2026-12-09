@@ -275,3 +275,9 @@ kbd{font-family:var(--sans);border:1px solid var(--line);border-radius:5px;paddi
 .hud.sources-mode > :not(#prev){display:none}
 
 .nav.next[aria-label="Sources"] span{display:inline}
+
+.tariff-copy .body .hl{background:rgba(159,220,198,.28);padding:.06em .35em;border-radius:3px}
+
+.tariff-copy .tariff-followup{margin-top:1.4em}
+
+.copy .policy-point{margin-top:.55em}
