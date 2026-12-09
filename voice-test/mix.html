@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ocean and narration balance</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  body{margin:0;background:#04203a;color:#eef8ff;font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+  main{max-width:640px;margin:0 auto;padding:56px 24px}
+  h1{font-size:32px;margin:0 0 6px} p{color:rgba(230,245,255,.7);margin:0 0 28px}
+  label{display:block;font-weight:600;margin:26px 0 8px} label b{float:right;color:#9fdcc6;font-size:22px}
+  input[type=range]{width:100%;accent-color:#9fdcc6}
+  select{font:inherit;background:#0a3050;color:#eef8ff;border:1px solid rgba(190,230,255,.3);border-radius:8px;padding:8px 10px;width:100%}
+  .row{display:flex;gap:10px;margin-top:30px}
+  button{font:inherit;cursor:pointer;border:1px solid #9fdcc6;background:#9fdcc6;color:#022;border-radius:99px;padding:10px 22px;font-weight:600}
+  button.ghost{background:transparent;color:#9fdcc6}
+  .out{margin-top:30px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.06);font-size:15px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ocean and narration balance</h1>
+  <p>Press Play. Move the sliders until it sounds right, then tell me the two numbers.</p>
+  <label for="scene">Slide</label>
+  <select id="scene">
+    <option value="s0">Opening</option><option value="s3">Garments, US$38.7 billion</option><option value="s8">Fakir pilot, 1,200 m³</option><option value="s13">Tariffs, 2.4×</option>
+  </select>
+  <label for="ocean">Ocean <b id="ov"></b></label>
+  <input id="ocean" type="range" min="0" max="60" value="3">
+  <label for="narr">Narration <b id="nv"></b></label>
+  <input id="narr" type="range" min="0" max="100" value="100">
+  <div class="row"><button id="toggle">▶ Play</button></div>
+  <p class="status" id="status" style="margin:14px 0 0;font-size:14px">Stopped</p>
+  <div class="out" id="out"></div>
+</main>
+<script>
+const ocean = new Audio('../assets/ocean-waves.m4a'); ocean.loop = true;
+const narr = new Audio();
+const $ = id => document.getElementById(id);
+let on = false, gap = 0;
+const sync = () => {
+  ocean.volume = $('ocean').value / 100; narr.volume = $('narr').value / 100;
+  $('ov').textContent = $('ocean').value + '%'; $('nv').textContent = $('narr').value + '%';
+  $('out').textContent = `Ocean ${$('ocean').value}% · Narration ${$('narr').value}%  (the site now uses ocean 3% under narration, 17% otherwise; narration 105%, i.e. 100% here on clips recorded 5% louder)`;
+};
+['ocean', 'narr'].forEach(id => $(id).oninput = sync);
+// the narration repeats with a short pause, so you can keep adjusting while it plays
+const speak = () => { narr.src = `../assets/voice/${$('scene').value}.m4a`; narr.currentTime = 0; narr.play().catch(err => $('status').textContent = 'Could not play: ' + err.message); };
+narr.onended = () => { if (on) gap = setTimeout(speak, 1200); };
+const set = v => {
+  on = v; clearTimeout(gap);
+  $('toggle').textContent = v ? '■ Stop' : '▶ Play';
+  $('status').textContent = v ? 'Playing: ocean on loop, narration repeats' : 'Stopped';
+  if (v) { sync(); ocean.play().catch(err => $('status').textContent = 'Could not play: ' + err.message); speak(); }
+  else { ocean.pause(); narr.pause(); }
+};
+$('toggle').onclick = () => set(!on);
+$('scene').onchange = () => { if (on) { clearTimeout(gap); speak(); } };
+sync();
+</script>
+</body>
+</html>

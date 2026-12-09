@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Where Wastewater Is Treated</title>
+    <meta name="description" content="UNCTAD: wastewater treatment plants on record and the people around them, for the world, its regions, every economy and its largest cities.">
+    <link rel="icon" href="assets/favicon.png" type="image/png">
+  <script type="module" crossorigin src="./assets/treatment-DcvjHJd0.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/d3-C4QRXwpV.js">
+  <link rel="modulepreload" crossorigin href="./assets/search-BmfX7PwQ.js">
+  <link rel="modulepreload" crossorigin href="./assets/three-hrZ4Tb6w.js">
+  <link rel="stylesheet" crossorigin href="./assets/search-DNZLi07V.css">
+  <link rel="stylesheet" crossorigin href="./assets/treatment-D6ia9pk9.css">
+</head>
+<body class="tp">
+
+    <!-- ── UNCTAD header: title; the economy search; the page's links as plain words ── -->
+    <header id="main-header">
+        <div class="header-inner">
+            <div class="header-title">
+                <a class="logo-link" href="https://unctad.org" target="_blank" rel="noopener" title="UNCTAD: unctad.org (opens in a new tab)"><picture><source media="(max-width: 767px)" srcset="assets/unctad-logo-small-en.png" width="240" height="150">
+                    <img src="assets/unctad-logo-en.png" alt="UN Trade and Development (UNCTAD)" class="header-logo" width="1267" height="270"></picture></a>
+                <div class="header-text">
+                    <h3>Where Wastewater Is Treated</h3>
+                    <h4>Wastewater treatment plants on record and the people around them</h4>
+                </div>
+                <div class="header-actions">
+                    <div class="search" id="tp-search">
+                        <input id="tp-search-input" type="search" placeholder="Find an economy…" autocomplete="off" aria-label="Find an economy" aria-controls="tp-search-list" aria-expanded="false">
+                        <ul id="tp-search-list" class="search-list hidden" role="listbox"></ul>
+                    </div>
+                    <button class="btn-line" type="button" data-about>About the data</button>
+                    <a class="btn-line" href="./#y=2024">Trade &amp; Tariff Monitor <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── Stage: the map; the profile (left) and the strip of every economy (bottom) laid on it ── -->
+    <main id="tp-stage">
+        <div id="tp-map" role="img" aria-label="Map: where people live (columns) and the wastewater treatment plants on record (dots)"></div>
+        <aside id="tp-panel" aria-live="polite"></aside>
+        <div class="tp-tools" role="group" aria-label="Map tools">
+            <div class="tp-seg">
+                <button type="button" data-mode="3d" title="Columns as high as the number of people per km²">3D</button>
+                <button type="button" data-mode="flat" title="A flat map, seen from above">Flat</button>
+            </div>
+            <div class="tp-zoom">
+                <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                <button type="button" data-zoom="out" aria-label="Zoom out">&minus;</button>
+                <button type="button" data-zoom="fit" aria-label="Show the whole place" title="Show the whole place">&#x2922;</button>
+            </div>
+        </div>
+        <div id="tp-legend" aria-label="Legend"></div>
+        <section id="tp-strip" aria-label="Every economy by the share of its people served by a recorded plant">
+            <div class="tp-strip-hd">
+                <span class="tp-strip-title">Every economy: share of people served by a recorded plant</span>
+                <span class="tp-strip-key">Dot size: people · MFN tariff on treatment equipment
+                    <i class="k hi"></i>above the median economy <i class="k lo"></i>at or below <i class="k na"></i>no data · click a dot to open it</span>
+            </div>
+            <svg id="tp-strip-svg" role="img" aria-label="Economies by share of people served"></svg>
+        </section>
+        <div id="tp-tip" class="tp-tip hidden" role="tooltip"></div>
+        <div id="tp-loading" class="tp-loading">Loading the map&hellip;</div>
+    </main>
+
+    <footer id="tp-footer">
+        <p><strong>Sources:</strong> UNCTAD calculations based on HydroWASTE v1.0 (Ehalt Macedo et al., 2022), GHS-POP 2025 and the GHS Urban Centre Database 2025 (European Commission, Joint Research Centre), UN World Population Prospects 2024, WHO/UNICEF JMP 2024 and WITS/TRAINS. <button class="footer-link" type="button" data-about>About the data</button></p>
+        <p>The boundaries and names shown and the designations used on this map do not imply official endorsement or acceptance by the United Nations. Dotted and dashed lines represent approximate borders for which the final status has not yet been agreed.</p>
+    </footer>
+
+    <dialog id="tp-about" aria-labelledby="tp-about-title">
+        <div class="tp-about-hd">
+            <h2 id="tp-about-title">About the data</h2>
+            <button id="tp-about-close" class="btn-close" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="tp-about-body">
+            <h3>Treatment plants</h3>
+            <p>HydroWASTE v1.0 (Ehalt Macedo et al., 2022, <i>Earth System Science Data</i> 14, 559&ndash;577; CC&nbsp;BY&nbsp;4.0) lists 58,502 wastewater
+                treatment plants from national and regional databases (Europe, the United States, Brazil, Mexico, China, Canada, Australia,
+                South Africa, India, New Zealand, Peru) and other sources for the remaining countries, as of December 2021. Plants that are
+                operational, or whose status is not reported, are counted (56,820); closed, projected and planned plants are not.</p>
+            <p>The people a plant serves are reported by the source, reported as population equivalents (in Europe; they include the load from
+                industry), or estimated by HydroWASTE from the wastewater treated. In the least developed countries every figure is an estimate.
+                Plants that are missing from the records are not counted, so a low share can mean few plants or few records.</p>
+            <h3>Share of people served</h3>
+            <p>People served by the plants on record in an economy, capped at its population, divided by its population (UN World Population
+                Prospects 2024). Regions and the world add up economies. Levels of treatment: primary (settling: solids removed), secondary
+                (biological: most organic matter removed), advanced (nutrients or pathogens removed as well).</p>
+            <h3>No plant on record within 10&nbsp;km</h3>
+            <p>The people of a cell of 30 arc-seconds (about 1&nbsp;km, below) whose centre lies more than 10&nbsp;km, as the crow flies,
+                from every plant counted above. Each economy's share of its people in these cells is applied to its UN population;
+                regions and the world add up economies. On the map, a larger cell takes the colour of the share of its people who
+                have no plant on record within 10&nbsp;km. A plant nearby is not a connection to it: many people near a plant are not
+                connected to a sewer that leads to it. And plants missing from the records make this share larger than it is.</p>
+            <h3>People</h3>
+            <p>GHS-POP 2025 (European Commission, JRC; CC&nbsp;BY&nbsp;4.0), estimated people in cells of 30 arc-seconds (about 1&nbsp;km). Each
+                economy is drawn in the smallest cells that keep it to 16,000 populated cells: 1&nbsp;km for small economies, up to about 37&nbsp;km
+                for the largest; the world in cells of 0.5&deg;, a region in cells of 0.25&deg;. Close in on a city (its 10 largest in such an
+                economy, its capital and every city of a million people or more), the map shows the city and its surroundings, up to 50&nbsp;km
+                from its centre, in cells of 1&nbsp;km. Economies are those of the UN map: areas whose final status has not been agreed belong
+                to none.</p>
+            <h3>Cities</h3>
+            <p>The 11,422 urban centres of the GHS Urban Centre Database 2025 (European Commission, JRC; CC&nbsp;BY&nbsp;4.0): contiguous places of
+                at least 50,000 people. A plant is within a city's reach when it lies within the radius of a circle as large as the urban centre,
+                plus 5&nbsp;km, from its centre.</p>
+            <h3>Context</h3>
+            <p>Share of people without safely managed drinking water: WHO/UNICEF JMP. MFN tariff: the simple average of the 16 HS codes of
+                water and wastewater treatment equipment (WITS/TRAINS), as in the Trade &amp; Tariff Monitor; the median economy counts the
+                European Union's 27 members once.</p>
+        </div>
+    </dialog>
+
+</body>
+</html>

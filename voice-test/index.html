@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Narration voice test</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+  body{margin:0;background:#04203a;color:#eef8ff;font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:34px;margin:0 0 6px} h2{font-size:20px;margin:40px 0 4px}
+  p.note{color:rgba(230,245,255,.65);margin:0 0 16px;font-size:14.5px}
+  select,button{font:inherit}
+  select{background:#0a3050;color:#eef8ff;border:1px solid rgba(190,230,255,.3);border-radius:8px;padding:8px 10px;width:100%}
+  .text{background:rgba(255,255,255,.05);border-radius:10px;padding:14px 16px;margin:12px 0 0;font-size:15px;color:rgba(230,245,255,.85)}
+  ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+  li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(190,230,255,.14);border-radius:10px;padding:10px 14px}
+  li b{font-weight:600;min-width:220px} li span{color:rgba(230,245,255,.6);font-size:13.5px;flex:1}
+  button{cursor:pointer;border:1px solid #9fdcc6;background:transparent;color:#9fdcc6;border-radius:99px;padding:6px 16px}
+  button:hover{background:#9fdcc6;color:#022}
+  audio{height:34px}
+  .empty{color:rgba(230,245,255,.55);font-size:14.5px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Which narration voice?</h1>
+  <p class="note">Pick a slide, then play each voice. Kokoro clips are recorded in advance, so every visitor would hear exactly that voice. Browser voices depend on the visitor’s device and browser.</p>
+  <select id="scene"></select>
+  <p class="text" id="text"></p>
+
+  <h2>Kokoro (AI model on this Mac)</h2>
+  <p class="note">Recorded from the slide text with the Kokoro v1.0 model.</p>
+  <ul id="kokoro"><li class="empty">No Kokoro clips yet.</li></ul>
+
+  <h2>Browser voices (what the site uses now)</h2>
+  <p class="note">Only the English voices this browser offers. Other visitors may get different ones.</p>
+  <ul id="browser"></ul>
+</main>
+<script>
+const SCENES = {
+  s0: 'Trade can help industry use water twice. Industry needs water to grow. Treating it and using it again takes equipment and expertise that cross borders. Here is how trade can help, through SMEP’s pilots in Bangladesh.',
+  s8: 'The first pilot was at Fakir Knitwear, where a SMEP-supported system now purifies 1,200 cubic metres of water a day. That is about half an Olympic pool, every day. The water goes back into production.',
+  s13: 'Where the equipment is needed most, it costs the most to bring in. Where safe drinking water is scarcest, the median tariff on this equipment is 6.4 per cent, against 2.7 per cent where it is most available.'
+};
+const sel = document.getElementById('scene'), txt = document.getElementById('text');
+for (const [k, v] of Object.entries(SCENES)) sel.add(new Option({ s0: 'Opening', s8: 'Fakir pilot (1,200 m³)', s13: 'Tariffs (2.4×)' }[k], k));
+const show = () => { txt.textContent = SCENES[sel.value]; renderKokoro(); };
+sel.onchange = show;
+
+// Kokoro clips listed in kokoro/manifest.json: [{voice, label, scene, file}]
+let clips = [];
+fetch('kokoro/manifest.json').then(r => r.ok ? r.json() : []).then(j => { clips = j; renderKokoro(); }).catch(() => {});
+function renderKokoro() {
+  const ul = document.getElementById('kokoro'), mine = clips.filter(c => c.scene === sel.value);
+  if (!mine.length) return;
+  ul.innerHTML = '';
+  mine.forEach(c => { const li = document.createElement('li'); li.innerHTML = `<b>${c.label}</b><span>${c.voice}</span>`; const a = new Audio(c.file); a.controls = true; li.append(a); ul.append(li); });
+}
+
+// Browser voices, novelty voices filtered out
+const junk = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|junior|organ|ralph|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|rocko|shelley|sandy|flo|eddy|reed|fred/i;
+function renderBrowser() {
+  const ul = document.getElementById('browser'), vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !junk.test(v.name));
+  ul.innerHTML = vs.length ? '' : '<li class="empty">This browser offers no English voices.</li>';
+  vs.forEach(v => {
+    const li = document.createElement('li'); li.innerHTML = `<b>${v.name}</b><span>${v.lang}${v.localService ? '' : ' · online'}</span>`;
+    const b = document.createElement('button'); b.textContent = 'Play';
+    b.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(SCENES[sel.value]); u.voice = v; u.lang = v.lang; u.rate = .96; speechSynthesis.speak(u); };
+    li.append(b); ul.append(li);
+  });
+}
+speechSynthesis.onvoiceschanged = renderBrowser; renderBrowser(); show();
+</script>
+</body>
+</html>

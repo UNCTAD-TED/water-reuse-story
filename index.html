@@ -1,8 +1,282 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The water behind an export · UNCTAD</title><link rel="stylesheet" href="style.css"><script defer src="scene.js"></script><script defer src="story.js"></script></head>
-<body><main id="stage">
-<canvas id="art" role="img"></canvas>
-<section id="words" aria-live="polite"><div id="kicker"></div><h1 id="title"></h1><p id="body"></p><div id="detail"></div></section>
-<nav id="map" aria-label="Choose a chapter" hidden></nav>
-<div class="waterline" aria-hidden="true"></div>
-<footer><button id="contents">⌖ &nbsp; Story map</button><button id="motion" aria-label="Pause animation">Ⅱ</button><div class="nav"><button id="back" aria-label="Previous scene">←</button><span id="step"></span><button id="next"></button></div></footer>
-<div id="progress"></div></main></body></html>
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04203a">
+<title>What trade can do for water · UN Trade and Development</title>
+<meta name="description" content="How industries can treat and reuse more of the water they depend on while staying competitive. A short visual story from UN Trade and Development and the SMEP programme.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css?v=54">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js?v=53"></script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="scrim" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="#s0" aria-label="SMEP programme"><img class="smep" src="assets/smep-logo-white.png" alt="SMEP: Sustainable Manufacturing and Environmental Pollution programme"></a>
+  <a class="pill" href="https://unctad-ted.github.io/Waste-Water-Treatment-Technology-Trade-Tariff-monitor/#y=2024&amp;p=all&amp;r=Global" target="_blank" rel="noopener" aria-label="Explore the data"><span class="dot"></span><span class="hide-m">Explore the data</span><span class="show-m">Explore the data</span><span aria-hidden="true">↗</span></a>
+</header>
+
+<div class="hud">
+  <button class="play" id="play" aria-pressed="false"><span class="ico">▶</span><span class="lbl">Autoplay</span></button>
+  <button class="ibtn" id="voice" aria-pressed="true" title="Narration"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="9" cy="8.5" r="3.6"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><path class="wv" d="M16.6 6.4a3.4 3.4 0 0 1 0 4.4M19.2 4a7 7 0 0 1 0 9.2"/><path class="x" d="M16.5 6l5 5M21.5 6l-5 5"/></svg></button>
+  <button class="ibtn" id="sound" aria-pressed="true" title="Ocean sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <span class="count"><b id="cur">00</b> / <span id="tot">16</span></span>
+  <span class="chap" id="chap"></span>
+  <nav class="segs" id="segs" aria-label="Story timeline"></nav>
+  <button class="nav prev" id="prev" aria-label="Previous">↑</button>
+  <button class="nav next" id="next" aria-label="Next"><span>Begin</span> ↓</button>
+</div>
+
+<div id="stage"></div>
+<audio id="waves" src="assets/ocean-waves.m4a" loop preload="none"></audio>
+
+<main id="story">
+
+  <section class="step" id="s0" data-shape="droplet" data-tint="ocean" data-ch="What trade can do for water"
+    data-say="What trade can do for water. How industries can treat and reuse more of the water they depend on while staying competitive.">
+    <div class="copy hero">
+      <h1 class="words">What trade can do <em>for water</em></h1>
+      <p class="lead">How industries can treat and reuse more of the water they depend on while staying competitive.</p>
+      <p class="cue"><span class="mouse"></span>Scroll, press <kbd>↓</kbd> or <button class="link" data-play>▶ play the story</button></p>
+    </div>
+  </section>
+
+  <section class="step chapter" id="s1" data-shape="wave" data-tint="ocean" data-ch="01 · An economic driver"
+    data-say="Chapter one. An economic driver. Key industries need a reliable supply of water and access to the equipment and services that make reuse possible.">
+    <div class="card"><span class="no">01</span><h2 class="split">An economic driver</h2><p>Key industries need a reliable supply of water and access to the equipment and services that make reuse possible.</p></div>
+  </section>
+
+  <section class="step" id="s2" data-shape="streams" data-tint="ocean" data-ch="01 · An economic driver"
+    data-say="From garment factories to A I data centres, moving up global value chains puts pressure on aquifers. In some industrial areas, water is being drawn faster than it can be replenished.">
+    <div class="copy">
+      <h2>The thirsty engine of growth</h2>
+      <p class="body">From garment factories to AI data centers, moving up the global value chain is draining critical aquifers faster than they can recover.</p>
+      <p class="cite">Source <a href="#ref7">7</a></p>
+    </div>
+    <svg class="art">
+      <g class="ink"><path d="M-0.86 1.04H-0.72V0.97M-0.38 1.04H-0.24V0.97M0.1 1.04H0.24V0.97M0.58 1.04H0.72V0.97"/></g>
+    </svg>
+    <div class="tags">
+      <span data-x="-0.72" data-y="-0.9" data-icon="shirt">Textiles</span>
+      <span data-x="-0.24" data-y="-0.9" data-icon="hide">Leather</span>
+      <span data-x="0.24" data-y="-0.9" data-icon="wheat">Food processing</span>
+      <span data-x="0.72" data-y="-0.9" data-icon="rack">Data centres &amp; AI</span>
+    </div>
+  </section>
+
+  <section class="step" id="s3" data-shape="shirt" data-tint="ocean" data-ch="01 · An economic driver"
+    data-say="Take garments, Bangladesh’s biggest export. This is where the SMEP programme tested water reuse. Bangladesh shipped thirty-eight point seven billion U S dollars’ worth of garments in the financial year ending in twenty twenty-six. Dyeing, washing and finishing all use water. The sector releases about two hundred million litres of wastewater each day that could be treated and used again.">
+    <div class="copy">
+      <p class="lead-in">Let’s look at garments, Bangladesh’s biggest export. This is where <img class="inline-smep" src="assets/smep-logo-white.png" alt="SMEP"> tested water reuse.</p>
+      <p class="stat"><span class="cur">US$</span><b class="num" data-to="38.7" data-dec="1">38.7</b><span class="unit">billion</span></p>
+      <p class="body">of garments shipped in FY2025–26. Every metre of fabric is dyed, washed and finished in water, and each day the sector releases about <b class="hl">200 million litres</b> of wastewater that could be cleaned and used again.</p>
+      <p class="cite">Sources <a href="#ref1">1</a>, <a href="#ref3">3</a></p>
+    </div>
+  </section>
+
+  <section class="step chapter" id="s4" data-shape="wave" data-tint="teal" data-ch="02 · Water and competitiveness"
+    data-say="Chapter two. Water and competitiveness. For exporters, meeting wastewater standards can help protect access to global markets.">
+    <div class="card"><span class="no">02</span><h2 class="split">Water and competitiveness</h2><p>For exporters, meeting wastewater standards can help protect access to global markets.</p></div>
+  </section>
+
+  <section class="step reveal" id="s5" data-trace="dye" data-shape="rain" data-tint="teal" data-ch="02 · Water and competitiveness"
+    data-say="The fabric ships. The water can work again. Water carries dye into the fibre and rinses away the excess. With treatment, much of that water can go back into production. Textile pollution is estimated to cost Bangladesh two point eight billion U S dollars a year. Buyers increasingly look at how their suppliers manage wastewater.">
+    <div class="copy">
+      <h2>The fabric ships.<br><em>The water can work again.</em></h2>
+      <p class="body">Water carries dye into the fibre and rinses the excess away. Treated, much of that wastewater can go back into production instead of into rivers. That matters for exporters: textile pollution is estimated to cost Bangladesh <b class="hl">US$2.8 billion a year</b>, and <mark>buyer due diligence increasingly decides which firms can sell to export markets.</mark></p>
+      <p class="cite">Source <a href="#ref7">7</a></p>
+    </div>
+    <figure class="frame">
+      <img src="assets/dye-bath.webp" alt="Hands rinsing orange-dyed cloth in a tank of water under a running tap." data-w="1122" data-h="1402">
+      <svg class="lines" aria-hidden="true"></svg>
+      <figcaption>Illustrative image · textile wet processing</figcaption>
+    </figure>
+  </section>
+
+  <section class="step chapter" id="s7" data-shape="wave" data-tint="teal" data-ch="03 · What the pilots proved"
+    data-say="Chapter three. What the pilots proved. Two SMEP pilots in Bangladesh tested whether mills can clean their wastewater and use it again.">
+    <div class="card"><span class="no">03</span><h2 class="split">What the pilots proved</h2><p>Two SMEP pilots in Bangladesh tested whether mills can clean their wastewater and use it again.</p></div>
+  </section>
+
+  <section class="step" id="s8" data-shape="membrane" data-tint="teal" data-ch="03 · What the pilots proved"
+    data-say="The first pilot was at Fakir Knitwear. Its treatment system purifies one thousand two hundred cubic metres a day. That is about half an Olympic swimming pool. The factory treats and reuses a quarter of its wastewater, and the system paid for itself in about a year. Daily water extraction and discharge fell by twenty-five to thirty percent.">
+    <div class="copy">
+      <p class="lead-in">The first pilot was at Fakir Knitwear, where a SMEP-supported system now purifies</p>
+      <p class="stat"><b class="num" data-to="1200" data-dec="0">1,200</b><span class="unit">m³ a day</span></p>
+      <p class="compare">About half an Olympic pool, every day.</p>
+      <p class="body">The water goes back into production. A quarter of the factory’s wastewater is now treated and reused, and the system paid for itself in <b class="hl">about a year</b>. Daily water extraction and discharge fell <b class="hl">25–30%</b>.</p>
+      <p class="cite">Sources <a href="#ref2">2</a>, <a href="#ref7">7</a>, <a href="#ref8">8</a></p>
+    </div>
+    <svg class="art">
+      <g class="ink">
+        <path d="M-0.72 0.94H0.72Q0.8 0.94 0.8 0.86V-0.44Q0.8 -0.52 0.72 -0.52H-0.72Q-0.8 -0.52 -0.8 -0.44V0.86Q-0.8 0.94 -0.72 0.94Z"/>
+        <path d="M-0.07 1.22V0.94M0.07 1.22V0.94M-0.12 0.94H0.12M-0.05 -0.52V-0.96M0.05 -0.52V-0.96M-0.1 -0.52H0.1"/>
+      </g>
+      <g class="ink membr">
+        <path d="M-0.8 0.5H0.8" data-dash="10 5"/>
+        <path d="M-0.8 0.1H0.8" data-dash="4 3"/>
+        <path d="M-0.8 -0.3H0.8" data-dash="1.5 1.5"/>
+      </g>
+      <g class="flow cyan" data-dash="5 7">
+        <path d="M0.05 -1.02H1.06Q1.14 -1.02 1.14 -0.94V1.24Q1.14 1.32 1.06 1.32H0.14"/>
+      </g>
+    </svg>
+    <div class="tags">
+      <span data-x="-0.14" data-y="1.1" class="r dim">Effluent in</span>
+      <span data-x="-0.9" data-y="0.5" class="r">Disc filtration</span>
+      <span data-x="-0.9" data-y="0.1" class="r">Ultrafiltration</span>
+      <span data-x="-0.9" data-y="-0.3" class="r">Reverse osmosis</span>
+      <span data-x="1.22" data-y="0.2" class="l cyan">Back to<br>production ↺</span>
+    </div>
+  </section>
+
+  <section class="step" id="s9" data-shape="ring" data-tint="teal" data-ch="03 · What the pilots proved"
+    data-say="A second pilot tested a containerised membrane system at two textile facilities. It recovered seventy to eighty percent of already-treated wastewater at about thirty U S cents per cubic metre. Conventional zero liquid discharge treatment costs about two U S dollars and twenty cents per cubic metre. That is roughly seven times as much.">
+    <div class="copy">
+      <p class="lead-in">A second pilot tested a containerised membrane system at two textile facilities. It found that</p>
+      <p class="stat"><b class="num" data-to="70" data-dec="0">70</b>–80<span class="unit">%</span></p>
+      <p class="body">of already-treated wastewater can be recovered for reuse, at about <b class="hl">US$0.30 per cubic metre</b>. That is roughly seven times cheaper than conventional zero-liquid-discharge treatment at US$2.20/m³.</p>
+      <p class="cite">Source <a href="#ref3">3</a></p>
+    </div>
+    <svg class="art">
+      <g class="ink soft"><circle r="0.97"/></g>
+      <g class="ink"><path d="M-0.628 -0.204L-0.932 -0.303M-0.628 0.204L-0.932 0.303M0 0.66V0.98"/></g>
+    </svg>
+    <div class="tags">
+      <span data-x="0" data-y="0.07" class="big">≈ US$0.30</span>
+      <span data-x="0" data-y="-0.13">per m³ recovered</span>
+      <span data-x="-1.0" data-y="-0.34" class="r">70%</span>
+      <span data-x="-1.0" data-y="0.34" class="r">80%</span>
+    </div>
+  </section>
+
+  <section class="step chapter" id="s10" data-shape="wave" data-tint="indigo" data-ch="04 · Where trade comes in"
+    data-say="Chapter four. Where trade comes in. The goods and services behind these pilots cross borders, and trade policy shapes what they cost.">
+    <div class="card"><span class="no">04</span><h2 class="split">Where trade comes in</h2><p>The goods and services behind these pilots cross borders, and trade policy shapes what they cost.</p></div>
+  </section>
+
+  <section class="step reveal" id="s11" data-trace="hall" data-shape="rain" data-tint="indigo" data-ch="04 · Where trade comes in"
+    data-say="The technology works, and Bangladesh imports it. Reuse takes pumps, filters, membranes, blowers and sensors, plus services to design, install and maintain the system. In twenty twenty-four, Bangladesh imported five hundred and forty million U S dollars’ worth of these goods and exported almost none.">
+    <div class="copy">
+      <h2>The technology works.<br><em>Bangladesh imports it.</em></h2>
+      <p class="body">Treating water for reuse takes pumps, filters, membranes, blowers and sensors, and services to design, install and maintain them, which can be supplied across borders. In 2024 Bangladesh imported <b class="hl">US$540 million</b> of these goods and exported almost none.</p>
+      <p class="cite">Sources <a href="#ref4">4</a>, <a href="#ref5">5</a></p>
+    </div>
+    <figure class="frame">
+      <img src="assets/membrane-hall.webp" alt="A large membrane water-treatment hall with green pipes and racks of pressure vessels." data-w="1125" data-h="1500">
+      <svg class="lines" aria-hidden="true"></svg>
+      <figcaption>Illustrative image · a membrane treatment hall</figcaption>
+    </figure>
+  </section>
+
+  <section class="step" id="s12" data-shape="bigtext" data-tint="indigo" data-ch="04 · Where trade comes in"
+    data-say="Worldwide trade in these product categories is worth two hundred and seventy-two billion U S dollars a year. China, Germany, the United States, Mexico and Japan supply fifty-three percent. Global exports grew about five percent a year over the past decade. The categories also include goods used in other industries.">
+    <div class="copy">
+      <p class="lead-in">Pumps, filters, aerators and meters for treating water are traded worldwide, worth</p>
+      <p class="stat"><span class="cur">US$</span><b class="num" data-to="272" data-dec="0">272</b><span class="unit">billion a year</span></p>
+      <p class="body">Five economies supply <b class="hl">53%</b>: China, Germany, the United States, Mexico and Japan. Global exports of wastewater treatment systems grew about 5% a year over the past decade.</p>
+      <p class="note">These product lines also include goods used in other industries.</p>
+      <p class="cite">Sources <a href="#ref4">4</a>, <a href="#ref6">6</a>, <a href="#ref7">7</a></p>
+    </div>
+    <svg class="art">
+      <g class="flow" data-dash="3 7">
+        <path d="M0.95 0.34Q0 0.9 -0.95 0.34"/>
+        <path d="M0.95 0.3Q0 1.06 -0.95 0.3"/>
+        <path d="M0.95 0.26Q0 1.22 -0.95 0.26"/>
+      </g>
+    </svg>
+    <div class="tags">
+      <span data-x="0" data-y="1.0" class="dim">Five suppliers · 53% of world trade</span>
+    </div>
+  </section>
+
+  <section class="step" id="s13" data-shape="bars" data-tint="indigo" data-ch="04 · Where trade comes in"
+    data-say="In economies where safely managed drinking water is scarcest, the median tariff on treatment equipment is six point four percent. Where access is highest, it is two point seven percent. That is about two point four times as high. Seven in ten people without safely managed drinking water live where these tariffs are above the world median.">
+    <div class="copy">
+      <p class="lead-in">Where the equipment is needed most, it costs the most to bring in.</p>
+      <p class="stat"><b class="num" data-to="2.4" data-dec="1">2.4</b><span class="unit">× higher tariffs</span></p>
+      <p class="body">Where safe drinking water is scarcest, the median tariff on this equipment is <b class="hl">6.4%</b>, against <b class="hl">2.7%</b> where it is most available. Seven in ten people without safely managed drinking water live where these tariffs are above the world median.</p>
+      <p class="note">Applied MFN tariffs on 16 goods, 109 economies grouped by access to safely managed drinking water.</p>
+      <p class="cite">Source <a href="#ref6">6</a></p>
+    </div>
+    <svg class="art">
+      <g class="ink"><path d="M-0.94 -0.7H0.94"/></g>
+      <g class="ink amber">
+        <path d="M0.78 -0.11H-0.86" data-dash="3 4"/>
+        <path d="M-0.86 -0.11V0.7M-0.9 0.62L-0.86 0.7L-0.82 0.62"/>
+      </g>
+    </svg>
+    <div class="tags">
+      <span data-x="-0.66" data-y="0.8" class="big amber">6.4%</span>
+      <span data-x="-0.22" data-y="0.18" class="dim">3.6%</span>
+      <span data-x="0.22" data-y="-0.06" class="dim">2.5%</span>
+      <span data-x="0.66" data-y="-0.02" class="big">2.7%</span>
+      <span data-x="-0.98" data-y="0.3" class="r big amber">2.4×</span>
+      <span data-x="-0.66" data-y="-0.86">Least access to<br>safe water</span>
+      <span data-x="0.66" data-y="-0.86">Most access to<br>safe water</span>
+    </div>
+  </section>
+
+  <section class="step chapter" id="s14" data-shape="wave" data-tint="ocean" data-ch="05 · How trade can help"
+    data-say="Chapter five. How trade can help. What SMEP learned about turning pilots into common practice.">
+    <div class="card"><span class="no">05</span><h2 class="split">How trade can help</h2><p>What SMEP learned about turning pilots into common practice.</p></div>
+  </section>
+
+  <section class="step" id="s15" data-shape="levers" data-tint="ocean" data-ch="05 · How trade can help"
+    data-say="Three changes could help these pilots scale. Lower tariffs can reduce the cost of equipment and spare parts. Trade in goods and services can help mills find replacements and specialist skills. With upfront costs of one to three million U S dollars, lenders also need better information to assess projects.">
+    <div class="copy">
+      <h2>Three ways to help <em>pilots scale.</em></h2>
+      <p class="body">Lower tariffs would cut the cost of every system and every replacement part. Open trade in equipment and services makes spare parts and specialist skills easier to find locally, which firms and lenders need to see. And because systems cost <b class="hl">US$1–3 million</b> up front, lenders need better information to assess them.</p>
+      <p class="cite">Sources <a href="#ref3">3</a>, <a href="#ref6">6</a>, <a href="#ref7">7</a></p>
+    </div>
+    <div class="tags">
+      <span data-x="-0.66" data-y="0.05" class="ic" data-icon="percent"></span>
+      <span data-x="0" data-y="0.05" class="ic" data-icon="wrench"></span>
+      <span data-x="0.66" data-y="0.05" class="ic" data-icon="chart"></span>
+      <span data-x="-0.66" data-y="-0.47"><i class="qn">1</i>Lower tariffs</span>
+      <span data-x="0" data-y="-0.47"><i class="qn">2</i>Parts &amp; skills</span>
+      <span data-x="0.66" data-y="-0.47"><i class="qn">3</i>Finance</span>
+    </div>
+  </section>
+
+  <section class="step close" id="s16" data-shape="loop" data-tint="ocean" data-ch="Use it twice"
+    data-say="Thank you for your attention.">
+    <div class="copy">
+      <h2>Reused water is <em>industrial capital.</em></h2>
+      <p class="body">Trade can help the next factory get the technology to use its water twice.</p>
+    </div>
+    <div class="tags">
+      <span data-x="-0.56" data-y="0.02">Produce</span>
+      <span data-x="0.56" data-y="0.02">Reuse</span>
+    </div>
+  </section>
+
+</main>
+
+<footer class="sources" id="sources">
+  <div>
+    <p class="kicker">Sources</p>
+    <ol class="refs">
+      <li id="ref1">Export Promotion Bureau of Bangladesh, export performance data compiled by BGMEA, FY2025–26. <a href="https://bgmea.com.bd/index.php/page/Export_Performance" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref2">SMEP. Textile wastewater management: optimising a textile manufacturing facility as demonstration site to reuse water (Fakir Knitwear, Bangladesh). Led by Panta Rei Water Solutions, 2024–2025. <a href="https://smepprogramme.org/project/optimizing-a-textile-manufacturing-facility-as-demonstration-site-to-reuse-water-and-enhance-wastewater-management/" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref3">SMEP (2026). Business case: partial water recycling in the textile industry. Solidaridad Network Asia, QStone Capital, Lenntech and Kingsley; pilot at two textile facilities in Bangladesh. <a href="https://smepprogramme.org/resources-1/business-case-partial-water-recycling-in-the-textile-industry/" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref4">UNCTAD calculations from CEPII BACI (HS 2022, release V202601), 2024 trade in 16 HS headings. The headings include goods used in other industries. <a href="http://www.cepii.fr/CEPII/en/bdd_modele/bdd_modele_item.asp?id=37" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref5">UNCTAD–SMEP (2025). Beyond compliance: Trade as a channel for the adoption of industrial wastewater treatment in the Global South. Source of the product classification. <a href="https://smepprogramme.org/resources-1/beyond-compliance-trade-as-a-channel-for-the-adoption-of-industrial-wastewater-treatment-in-the-global-south/" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref6">UNCTAD. Wastewater treatment technology: trade and tariff monitor (WITS/TRAINS, UN Comtrade, WHO/UNICEF JMP 2024). Median simple-average MFN tariffs on 16 goods; the EU counts once. <a href="https://seitarotaketani.github.io/WWT-dashboard/" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref7">SMEP (2026). Bridging the funding gap: making industrial wastewater treatment and reuse investable in developing countries. Summary of the SMEP learning paper, SIWI World Water Week 2026. <a href="https://smepprogramme.org/resources-1/bridging-the-funding-gap-overcoming-information-asymmetries-to-scale-industrial-wastewater-treatment-and-reuse-in-developing-countries/" target="_blank" rel="noopener">Link ↗</a></li>
+      <li id="ref8">World Aquatics competition regulations: an Olympic pool is 50 m × 25 m with a minimum depth of 2 m, about 2,500 m³. <a href="https://www.worldaquatics.com/rules/competition-regulations" target="_blank" rel="noopener">Link ↗</a></li>
+    </ol>
+    <p class="note">Photographs are illustrative and do not show SMEP sites. Ocean sound: “oceanwaves-10” by rmutt, via Freesound (sound 156598). Narration recorded with the open-source Kokoro text-to-speech model (voice “Heart”).</p>
+  </div>
+  <p class="credit">UN Trade and Development · Division on International Trade and Commodities · Sustainable Manufacturing and Environmental Pollution (SMEP) programme, funded by UK International Development. Draft for review.</p>
+</footer>
+</body>
+</html>

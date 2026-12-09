@@ -1,0 +1,128 @@
+[
+ {
+  "voice": "bf_emma",
+  "label": "Emma (British, female)",
+  "scene": "s0",
+  "file": "kokoro/bf_emma-s0.m4a",
+  "seconds": 12.9
+ },
+ {
+  "voice": "bf_emma",
+  "label": "Emma (British, female)",
+  "scene": "s8",
+  "file": "kokoro/bf_emma-s8.m4a",
+  "seconds": 12.6
+ },
+ {
+  "voice": "bf_emma",
+  "label": "Emma (British, female)",
+  "scene": "s13",
+  "file": "kokoro/bf_emma-s13.m4a",
+  "seconds": 12.8
+ },
+ {
+  "voice": "bf_isabella",
+  "label": "Isabella (British, female)",
+  "scene": "s0",
+  "file": "kokoro/bf_isabella-s0.m4a",
+  "seconds": 12.9
+ },
+ {
+  "voice": "bf_isabella",
+  "label": "Isabella (British, female)",
+  "scene": "s8",
+  "file": "kokoro/bf_isabella-s8.m4a",
+  "seconds": 12.8
+ },
+ {
+  "voice": "bf_isabella",
+  "label": "Isabella (British, female)",
+  "scene": "s13",
+  "file": "kokoro/bf_isabella-s13.m4a",
+  "seconds": 12.8
+ },
+ {
+  "voice": "bm_george",
+  "label": "George (British, male)",
+  "scene": "s0",
+  "file": "kokoro/bm_george-s0.m4a",
+  "seconds": 14.8
+ },
+ {
+  "voice": "bm_george",
+  "label": "George (British, male)",
+  "scene": "s8",
+  "file": "kokoro/bm_george-s8.m4a",
+  "seconds": 14.4
+ },
+ {
+  "voice": "bm_george",
+  "label": "George (British, male)",
+  "scene": "s13",
+  "file": "kokoro/bm_george-s13.m4a",
+  "seconds": 14.4
+ },
+ {
+  "voice": "bm_fable",
+  "label": "Fable (British, male)",
+  "scene": "s0",
+  "file": "kokoro/bm_fable-s0.m4a",
+  "seconds": 12.7
+ },
+ {
+  "voice": "bm_fable",
+  "label": "Fable (British, male)",
+  "scene": "s8",
+  "file": "kokoro/bm_fable-s8.m4a",
+  "seconds": 12.4
+ },
+ {
+  "voice": "bm_fable",
+  "label": "Fable (British, male)",
+  "scene": "s13",
+  "file": "kokoro/bm_fable-s13.m4a",
+  "seconds": 12.4
+ },
+ {
+  "voice": "af_heart",
+  "label": "Heart (American, female)",
+  "scene": "s0",
+  "file": "kokoro/af_heart-s0.m4a",
+  "seconds": 13.8
+ },
+ {
+  "voice": "af_heart",
+  "label": "Heart (American, female)",
+  "scene": "s8",
+  "file": "kokoro/af_heart-s8.m4a",
+  "seconds": 14.0
+ },
+ {
+  "voice": "af_heart",
+  "label": "Heart (American, female)",
+  "scene": "s13",
+  "file": "kokoro/af_heart-s13.m4a",
+  "seconds": 13.8
+ },
+ {
+  "voice": "am_michael",
+  "label": "Michael (American, male)",
+  "scene": "s0",
+  "file": "kokoro/am_michael-s0.m4a",
+  "seconds": 15.1
+ },
+ {
+  "voice": "am_michael",
+  "label": "Michael (American, male)",
+  "scene": "s8",
+  "file": "kokoro/am_michael-s8.m4a",
+  "seconds": 15.4
+ },
+ {
+  "voice": "am_michael",
+  "label": "Michael (American, male)",
+  "scene": "s13",
+  "file": "kokoro/am_michael-s13.m4a",
+  "seconds": 15.3
+ }
+]
